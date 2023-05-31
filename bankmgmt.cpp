@@ -18,3 +18,14 @@ using namespace std;
 
 
 
+class bank
+{
+private:
+    string first, middle, last, usr_name;
+    string acc_number;
+    string OPASS;
+    string OPIN;
+
+    ofstream data;
+    ifstream DATA;
+
