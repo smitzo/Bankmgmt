@@ -41,3 +41,24 @@ private:
         string number;
         char temp;
 
+        for (int i = 0; i < 5; i++)
+        {
+            temp = range[rand() % range.length()];
+            number.push_back(temp);
+        }
+
+        switch (acc_type)
+        {
+        case 'S':
+            acc_number = "SICIC" + number;
+            break;
+        case 'C':
+            acc_number = "CICIC" + number;
+            break;
+        }
+        number = "";
+    }
+    void PASSWORd()
+    {
+        OPASS.clear();
+
