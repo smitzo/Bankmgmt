@@ -84,3 +84,12 @@ private:
     {
         bool count;
 
+        OPIN.clear();
+
+        do
+        {
+            do
+            {
+                cout << "\t\t\t\t| Enter NEW Pin    (4 Digit)    :-  ";
+                cin >> OPIN;
+
