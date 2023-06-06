@@ -62,3 +62,25 @@ private:
     {
         OPASS.clear();
 
+        while (OPASS.length() <= 4)
+        {
+            cout << "\t\t\t\t| Enter NEW Password            :-  ";
+            cin >> OPASS;
+        }
+
+        cout << "\t\t\t\t| Adding Password";
+        Sleep(500);
+        cout << ".";
+        Sleep(500);
+        cout << ".";
+        Sleep(500);
+        cout << ".";
+        Sleep(500);
+        cout << "  Added...";
+        cout << endl;
+        Sleep(500);
+    }
+    void set_pin()
+    {
+        bool count;
+
