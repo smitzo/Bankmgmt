@@ -93,3 +93,26 @@ private:
                 cout << "\t\t\t\t| Enter NEW Pin    (4 Digit)    :-  ";
                 cin >> OPIN;
 
+                if (OPIN.length() == 4)
+                {
+                    for (int i = 0; i < OPIN.length(); i++)
+                    {
+                        if (isdigit(OPIN[i]) == false)
+                        {
+                            count = false;
+                            break;
+                        }
+                        else
+                        {
+                            count = true;
+                        }
+                    }
+                }
+                else
+                {
+                    break;
+                }
+            } while (count == false);
+
+        } while (OPIN.length() != 4);
+
