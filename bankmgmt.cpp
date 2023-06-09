@@ -169,3 +169,12 @@ private:
     void safe();
     void transfer();
 
+public:
+    void getdata();
+    void enter();
+
+    bank()
+    {
+        account++;
+        acc = account;
+
