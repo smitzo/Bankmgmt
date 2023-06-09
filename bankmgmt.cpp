@@ -158,3 +158,14 @@ private:
 
     static short account;
 
+    char options(int &);
+
+    void putdata();
+    void withdraw();
+    void deposit();
+    void intrest(const int);
+    void fix_deposit();
+    void loan();
+    void safe();
+    void transfer();
+
