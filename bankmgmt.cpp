@@ -116,3 +116,45 @@ private:
 
         } while (OPIN.length() != 4);
 
+        cout << "\t\t\t\t| Adding PIN";
+        Sleep(500);
+        cout << ".";
+        Sleep(500);
+        cout << ".";
+        Sleep(500);
+        cout << ".";
+        Sleep(500);
+        cout << "  Added...";
+        cout << endl;
+        Sleep(500);
+    }
+    void correction(string &cor)
+    {
+        int i, j;
+        for (i = 0; i < cor.length(); i++)
+        {
+            if (i == 0)
+            {
+                cor[i] = toupper(cor[i]);
+            }
+            else
+            {
+                j = i;
+                do
+                {
+                    if (cor[i - 1] == ' ')
+                    {
+                        cor[i] = toupper(cor[i]);
+                    }
+                    else
+                    {
+                        cor[i] = tolower(cor[i]);
+                    }
+                    j++;
+                } while (cor[j - 1] == ' ');
+            }
+        }
+    }
+
+    static short account;
+
