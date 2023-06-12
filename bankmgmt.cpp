@@ -178,3 +178,38 @@ public:
         account++;
         acc = account;
 
+        // data.open("Accounts.txt");
+        // data << account;
+        // data.close();
+    }
+
+    void file_creation()
+    {
+        data.open("Account_" + to_string(acc) + ".txt");
+
+        // data << "First Name      :- " << first << endl;
+        // data << "Middle Name     :- " << middle << endl;
+        // data << "Last Name       :- " << last << endl;
+        // data << "Age             :- " << age << endl;
+        // data << "Password        :- " << OPASS << endl;
+        // data << "Pin             :- " << OPIN << endl;
+        // switch (acc_type)
+        // {
+        // case 'S':
+        //     data << "Account Type    :- " << acc_type << "aving" << endl;
+        //     data << "Account Number  :- " << acc_number << endl;
+        //     data << "Account Balance :- " << s_balance << endl;
+        //     if (loan_ammount > 0)
+        //     {
+        //         data << "Loan Ammount    :-" << loan_ammount << endl;
+        //     }
+        //     break;
+        // case 'C':
+        //     data << "Account Type    :- " << acc_type << "urrent" << endl;
+        //     data << "Account Number  :- " << acc_number << endl;
+        //     data << "Account Balance :- " << c_balance << endl;
+        //     if (loan_ammount > 0)
+        //     {
+        //         data << "Loan Ammount    :-" << loan_ammount << endl;
+        //     }
+
