@@ -213,3 +213,17 @@ public:
         //         data << "Loan Ammount    :-" << loan_ammount << endl;
         //     }
 
+        data << first << endl;
+        data << middle << endl;
+        data << last << endl;
+        data << age << endl;
+        data << OPASS << endl;
+        data << OPIN << endl;
+
+        switch (acc_type)
+        {
+        case 'S':
+            data << acc_type << endl;
+            data << acc_number << endl;
+            data << fixed << s_balance << endl;
+
