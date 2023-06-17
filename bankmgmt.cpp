@@ -227,3 +227,28 @@ public:
             data << acc_number << endl;
             data << fixed << s_balance << endl;
 
+            if (FD > 0)
+            {
+                data << FD << endl;
+            }
+            else
+            {
+                FD = 0;
+                data << fixed << FD << endl;
+            }
+            if (loan_ammount > 0)
+            {
+                data << fixed << loan_ammount << endl;
+            }
+            else
+            {
+                loan_ammount = 0;
+                data << fixed << loan_ammount << endl;
+            }
+            break;
+
+        case 'C':
+            data << acc_type << endl;
+            data << acc_number << endl;
+            data << fixed << c_balance << endl;
+
