@@ -252,3 +252,16 @@ public:
             data << acc_number << endl;
             data << fixed << c_balance << endl;
 
+            if (loan_ammount > 0)
+            {
+                data << fixed << loan_ammount << endl;
+            }
+            else
+            {
+                loan_ammount = 0;
+                data << fixed << loan_ammount << endl;
+            }
+
+            break;
+        }
+
