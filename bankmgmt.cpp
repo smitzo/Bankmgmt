@@ -265,3 +265,16 @@ public:
             break;
         }
 
+        data.close();
+    }
+    void file_creation(int acount)
+    {
+        data.open("Account_" + to_string(acount) + ".txt");
+
+        data << first << endl;
+        data << middle << endl;
+        data << last << endl;
+        data << age << endl;
+        data << OPASS << endl;
+        data << OPIN << endl;
+
