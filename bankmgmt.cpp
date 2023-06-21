@@ -305,3 +305,18 @@ public:
             }
             break;
 
+        case 'C':
+            data << acc_type << endl;
+            data << acc_number << endl;
+            data << c_balance << endl;
+
+            if (loan_ammount > 0)
+            {
+                data << fixed << loan_ammount << endl;
+            }
+            else
+            {
+                loan_ammount = 0;
+                data << fixed << loan_ammount << endl;
+            }
+
