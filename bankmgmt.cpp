@@ -320,3 +320,13 @@ public:
                 data << fixed << loan_ammount << endl;
             }
 
+            break;
+        }
+
+        data.close();
+    }
+
+    void file_open()
+    {
+        DATA.open("Account_" + to_string(acc) + ".txt");
+
