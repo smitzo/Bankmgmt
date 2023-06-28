@@ -330,3 +330,19 @@ public:
     {
         DATA.open("Account_" + to_string(acc) + ".txt");
 
+        DATA >> first;
+        DATA >> middle;
+        DATA >> last;
+        DATA >> age;
+        DATA >> OPASS;
+        DATA >> OPIN;
+        DATA >> acc_type;
+
+        switch (acc_type)
+        {
+        case 'S':
+            DATA >> acc_number;
+            DATA >> s_balance;
+            DATA >> FD;
+            DATA >> loan_ammount;
+
