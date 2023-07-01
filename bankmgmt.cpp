@@ -346,3 +346,7 @@ public:
             DATA >> FD;
             DATA >> loan_ammount;
 
+            break;
+
+        case 'C':
+
