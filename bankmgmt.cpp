@@ -357,3 +357,17 @@ public:
             break;
         }
 
+        DATA.close();
+    }
+    void file_open(int acount)
+    {
+        DATA.open("Account_" + to_string(acount) + ".txt");
+
+        DATA >> first;
+        DATA >> middle;
+        DATA >> last;
+        DATA >> age;
+        DATA >> OPASS;
+        DATA >> OPIN;
+        DATA >> acc_type;
+
