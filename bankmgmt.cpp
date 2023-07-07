@@ -371,3 +371,13 @@ public:
         DATA >> OPIN;
         DATA >> acc_type;
 
+        switch (acc_type)
+        {
+        case 'S':
+            DATA >> acc_number;
+            DATA >> s_balance;
+            DATA >> FD;
+            DATA >> loan_ammount;
+
+            break;
+
