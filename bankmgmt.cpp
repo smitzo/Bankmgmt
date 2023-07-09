@@ -387,3 +387,19 @@ public:
             DATA >> c_balance;
             DATA >> loan_ammount;
 
+            break;
+        }
+
+        DATA.close();
+    }
+
+    void passbook_c(float amount)
+    {
+        data.open("Passbook_" + to_string(acc) + ".txt");
+    }
+    void passbook_o(float amount)
+    {
+        DATA.open("Passbook_" + to_string(acc) + ".txt");
+    }
+};
+
