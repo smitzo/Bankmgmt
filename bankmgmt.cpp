@@ -381,3 +381,9 @@ public:
 
             break;
 
+        case 'C':
+
+            DATA >> acc_number;
+            DATA >> c_balance;
+            DATA >> loan_ammount;
+
