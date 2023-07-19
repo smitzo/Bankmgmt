@@ -411,3 +411,14 @@ void bank ::getdata()
     cout << "\t\t\t\t| Enter Details of Account :- " << acc << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
+    cout << "\n\t\t\t\t| Enter First Name              :-  ";
+    cin >> first;
+    cout << "\n\t\t\t\t| Enter Middle Name             :-  ";
+    cin >> middle;
+    cout << "\n\t\t\t\t| Enter Last Name               :-  ";
+    cin >> last;
+
+    correction(first);
+    correction(middle);
+    correction(last);
+
