@@ -403,3 +403,11 @@ public:
     }
 };
 
+void bank ::getdata()
+{
+    cout << endl;
+
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+    cout << "\t\t\t\t| Enter Details of Account :- " << acc << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+
