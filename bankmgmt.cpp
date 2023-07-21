@@ -435,3 +435,20 @@ void bank ::getdata()
     set_pin();
     cout << endl;
 
+    do
+    {
+        cout << "\t\t\t\t| Enter Account Type [S/C]      :-  ";
+        fflush(stdin);
+        acc_type = _getch();
+        acc_type = toupper(acc_type);
+        _putch(acc_type);
+        cout << endl;
+
+        switch (acc_type)
+        {
+        case 'S':
+            acc_num_generator();
+            cout << "\n\t\t\t\t| Account Number                :-  ";
+            Sleep(1000);
+            cout << acc_number << endl;
+
