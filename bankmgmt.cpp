@@ -422,3 +422,16 @@ void bank ::getdata()
     correction(middle);
     correction(last);
 
+    cout << endl;
+    do
+    {
+        cout << "\t\t\t\t| Enter Your Age                :-  ";
+        cin >> age;
+    } while (age <= 0);
+
+    cout << endl;
+    PASSWORd();
+    cout << endl;
+    set_pin();
+    cout << endl;
+
