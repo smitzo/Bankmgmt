@@ -457,3 +457,12 @@ void bank ::getdata()
 
             break;
 
+        case 'C':
+            acc_num_generator();
+            cout << "\n\t\t\t\t| Account Number                :-  ";
+            Sleep(1000);
+            cout << acc_number << endl;
+
+            cout << "\n\t\t\t\t| Enter Current Account Balance :-  ";
+            cin >> c_balance;
+
