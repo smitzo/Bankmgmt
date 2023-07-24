@@ -452,3 +452,8 @@ void bank ::getdata()
             Sleep(1000);
             cout << acc_number << endl;
 
+            cout << "\n\t\t\t\t| Enter Saving Account Balance  :-  ";
+            cin >> s_balance;
+
+            break;
+
