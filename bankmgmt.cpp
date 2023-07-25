@@ -466,3 +466,9 @@ void bank ::getdata()
             cout << "\n\t\t\t\t| Enter Current Account Balance :-  ";
             cin >> c_balance;
 
+            break;
+        }
+    } while (acc_type != 'C' && acc_type != 'S');
+
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+
