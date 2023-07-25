@@ -472,3 +472,25 @@ void bank ::getdata()
 
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
+    Sleep(1000);
+    cout << "\n\t\t\t\t| Creating Account " << acc;
+    Sleep(500);
+    cout << " .";
+    Sleep(500);
+    cout << ".";
+    Sleep(500);
+    cout << ".";
+    Sleep(500);
+    cout << " Created Successfully |";
+    Sleep(1000);
+
+    data.open("Accounts.txt", ios::trunc);
+    data << acc;
+    data.close();
+}
+void bank ::putdata()
+{
+    system("cls");
+
+    cout << endl;
+
