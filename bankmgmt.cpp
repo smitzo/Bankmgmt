@@ -494,3 +494,7 @@ void bank ::putdata()
 
     cout << endl;
 
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+
+    cout << "\t\t\t\tAccount :- " << acc << endl;
+
