@@ -515,3 +515,16 @@ void bank ::putdata()
         cout << "\t\t\t\tFixed Deposit Balance    :-  " << setw(18) << FD << endl;
         break;
 
+    case 'C':
+        cout << "\t\t\t\tAccount Type             :-   " << setw(18) << " Current " << endl;
+        cout << "\t\t\t\tCurrent Account Balance  :-  " << setw(18) << c_balance << endl;
+        break;
+    }
+    cout << "\t\t\t\tPayeble Loan Ammount     :-  " << setw(18) << loan_ammount << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+}
+
+void bank ::withdraw()
+{
+    cout << endl;
+
