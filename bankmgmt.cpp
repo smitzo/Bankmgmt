@@ -498,3 +498,8 @@ void bank ::putdata()
 
     cout << "\t\t\t\tAccount :- " << acc << endl;
 
+    cout << endl;
+
+    char temp = middle[0];
+    usr_name = first + " " + temp + "." + " " + last;
+
