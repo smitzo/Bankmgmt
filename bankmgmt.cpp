@@ -503,3 +503,15 @@ void bank ::putdata()
     char temp = middle[0];
     usr_name = first + " " + temp + "." + " " + last;
 
+    cout << "\t\t\t\tUser Name                :-  " << setw(18) << usr_name << endl;
+    cout << "\t\t\t\tAge                      :-  " << setw(18) << age << endl;
+    cout << "\t\t\t\tAccount Number           :-  " << setw(18) << acc_number << endl;
+
+    switch (acc_type)
+    {
+    case 'S':
+        cout << "\t\t\t\tAccount Type             :-   " << setw(18) << " Saving " << endl;
+        cout << "\t\t\t\tSaving Account Balance   :-  " << setw(18) << s_balance << endl;
+        cout << "\t\t\t\tFixed Deposit Balance    :-  " << setw(18) << FD << endl;
+        break;
+
