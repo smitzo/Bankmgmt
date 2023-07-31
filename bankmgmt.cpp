@@ -534,3 +534,31 @@ void bank ::withdraw()
 
     float withdraw;
 
+    cout << "\t\t\t\t| Enter Ammount :- ";
+    cin >> withdraw;
+
+    if (withdraw > 0)
+    {
+        switch (acc_type)
+        {
+        case 'S':
+            if (s_balance >= withdraw)
+            {
+                s_balance -= withdraw;
+                cout << "\t\t\t\t| Withdrawing";
+                Sleep(500);
+                cout << ".";
+                Sleep(500);
+                cout << ".";
+                Sleep(500);
+                cout << "." << endl;
+                Sleep(500);
+                cout << "\t\t\t\t| Money Withdrawed Successfully...";
+            }
+            else
+            {
+                Sleep(1500);
+                cout << "\t\t\t\t| Insufficient Balance";
+            }
+            break;
+
