@@ -528,3 +528,9 @@ void bank ::withdraw()
 {
     cout << endl;
 
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+    cout << "\t\t\t\t|                  Withdraw                   |" << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+
+    float withdraw;
+
