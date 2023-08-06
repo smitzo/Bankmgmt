@@ -604,3 +604,43 @@ void bank ::deposit()
     cout << "\t\t\t\t| Enter Ammount :- ";
     cin >> deposit;
 
+    if (deposit > 0)
+    {
+        switch (acc_type)
+        {
+        case 'S':
+            s_balance += deposit;
+            cout << "\t\t\t\t| Depositing";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << "." << endl;
+            Sleep(500);
+            cout << "\t\t\t\t| Money Deposited Successfully...";
+            break;
+
+        case 'C':
+            c_balance += deposit;
+            cout << "\t\t\t\t| Depositing";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << "." << endl;
+            Sleep(500);
+            cout << "\t\t\t\t| Money Deposited Successfully...";
+            break;
+        }
+    }
+    else
+    {
+        cout << "\t\t\t\t| Enter Valid Amount...";
+    }
+    cout << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+    Sleep(1500);
+}
+
