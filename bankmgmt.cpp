@@ -644,3 +644,11 @@ void bank ::deposit()
     Sleep(1500);
 }
 
+void bank ::intrest(const int rate = 3)
+{
+    cout << endl;
+
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+    cout << "\t\t\t\t|                   Intrest                   |" << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+
