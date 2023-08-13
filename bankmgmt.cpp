@@ -652,3 +652,9 @@ void bank ::intrest(const int rate = 3)
     cout << "\t\t\t\t|                   Intrest                   |" << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
+    int m;
+    float intrest;
+
+    cout << "\t\t\t\t| Enter Months :- ";
+    cin >> m;
+
