@@ -666,3 +666,11 @@ void bank ::intrest(const int rate = 3)
     Sleep(2000);
 }
 
+void bank ::fix_deposit()
+{
+    cout << endl;
+
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+    cout << "\t\t\t\t|                 Fix Deposit                 |" << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+
