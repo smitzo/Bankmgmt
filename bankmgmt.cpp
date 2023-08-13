@@ -658,3 +658,11 @@ void bank ::intrest(const int rate = 3)
     cout << "\t\t\t\t| Enter Months :- ";
     cin >> m;
 
+    intrest = s_balance * (m / 12.0) * (rate / 100.0);
+
+    cout << "\n\t\t\t\t| Your Intrest after " << m << " Months :- " << intrest;
+    cout << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+    Sleep(2000);
+}
+
