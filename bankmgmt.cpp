@@ -674,3 +674,16 @@ void bank ::fix_deposit()
     cout << "\t\t\t\t|                 Fix Deposit                 |" << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
+    cout << "\t\t\t\t| Press 1 for New Fix Deposit" << endl;
+    cout << "\t\t\t\t| Press 2 for Exit Fix Deposit" << endl;
+    cout << endl
+         << "\t\t\t\t| Enter Your Choice :- ";
+
+    char ch;
+    fflush(stdin);
+    ch = _getch();
+    ch = toupper(ch);
+    _putch(ch);
+    Sleep(600);
+    cout << endl;
+
