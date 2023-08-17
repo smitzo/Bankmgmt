@@ -687,3 +687,16 @@ void bank ::fix_deposit()
     Sleep(600);
     cout << endl;
 
+    switch (ch)
+    {
+    case '1':
+        if (acc_type == 'S')
+        {
+            int month, ch;
+            float ammount;
+
+            cout << "\n\t\t\t\t1. Intrest on 12 Month to 24 Month :: 5% " << endl;
+            cout << "\t\t\t\t2. Intrest on 24 Month to 36 Month :: 6% " << endl;
+            cout << "\t\t\t\t3. Intrest on 36 Month to 48 Month :: 7% " << endl;
+            cout << "\n\t\t\t\tNote Senior Cityzen get extra 0.5% Intrest  " << endl;
+
