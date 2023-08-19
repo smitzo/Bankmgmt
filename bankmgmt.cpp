@@ -700,3 +700,14 @@ void bank ::fix_deposit()
             cout << "\t\t\t\t3. Intrest on 36 Month to 48 Month :: 7% " << endl;
             cout << "\n\t\t\t\tNote Senior Cityzen get extra 0.5% Intrest  " << endl;
 
+            cout << "\n\t\t\t\tEnter Ammount          :-    ";
+            cin >> ammount;
+
+            if (ammount > 0)
+            {
+                if (ammount <= s_balance)
+                {
+
+                    cout << "\t\t\t\tEnter Month            :-    ";
+                    cin >> month;
+
