@@ -721,3 +721,19 @@ void bank ::fix_deposit()
                     FD += ammount;
                     s_balance -= ammount;
 
+                    switch (ch)
+                    {
+                    case 1:
+
+                        if (age > 60)
+                        {
+                            FD += ammount * (month / 12.0) * (5.5 / 100.0);
+                            cout << "\n\t\t\t\tAmmount After " << month << " Month's :- " << FD;
+                        }
+                        else
+                        {
+                            FD += FD * (month / 12.0) * (5 / 100.0);
+                            cout << "\n\t\t\t\tAmmount After " << month << " Month's :- " << FD;
+                        }
+                        break;
+
