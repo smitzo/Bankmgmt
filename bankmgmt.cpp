@@ -711,3 +711,13 @@ void bank ::fix_deposit()
                     cout << "\t\t\t\tEnter Month            :-    ";
                     cin >> month;
 
+                    if (month >= 12 && month < 24)
+                        ch = 1;
+                    else if (month >= 24 && month < 36)
+                        ch = 2;
+                    else
+                        ch = 3;
+
+                    FD += ammount;
+                    s_balance -= ammount;
+
