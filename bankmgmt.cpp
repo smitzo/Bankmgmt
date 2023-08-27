@@ -765,3 +765,35 @@ void bank ::fix_deposit()
                         }
                         break;
 
+                    default:
+                        cout << endl
+                             << "\t\t\t\t|             -: Invalid Choice :-            |";
+                    }
+                }
+                else
+                {
+                    cout << "\n\t\t\t\tInsufficient Balance";
+                }
+            }
+            else
+            {
+                cout << "\t\t\t\t| Enter Valid Amount...";
+            }
+        }
+        else
+        {
+            cout << "\n\t\t\t\t Current Account Can't Get Fixed Deposit";
+        }
+        break;
+
+    case '2':
+        s_balance += FD;
+        FD -= FD;
+        cout << "\n\t\t\t\t| FD Closed";
+        Sleep(500);
+        cout << " .";
+        Sleep(500);
+        cout << ".";
+        Sleep(500);
+        cout << ".";
+
