@@ -797,3 +797,9 @@ void bank ::fix_deposit()
         Sleep(500);
         cout << ".";
 
+        cout << endl;
+        cout << "\t\t\t\t| Account Balance     :- " << s_balance << endl;
+        cout << "\t\t\t\t| Fix Deposit Ammount :- " << FD;
+
+        break;
+
