@@ -803,3 +803,20 @@ void bank ::fix_deposit()
 
         break;
 
+    default:
+        cout << endl
+             << "\t\t\t\t|             -: Invalid Choice :-            |";
+    }
+
+    cout << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+    Sleep(2000);
+}
+void bank ::loan()
+{
+    cout << endl;
+
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+    cout << "\t\t\t\t|                     Loan                    |" << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+
