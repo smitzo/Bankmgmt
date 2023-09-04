@@ -820,3 +820,15 @@ void bank ::loan()
     cout << "\t\t\t\t|                     Loan                    |" << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
+    cout << "\t\t\t\t| Press 1 For Take Loan...                     " << endl;
+    cout << "\t\t\t\t| Press 2 For Pay  Loan...                     " << endl;
+    cout << endl
+         << "\t\t\t\t| Enter Your Choice :- ";
+
+    char op;
+    fflush(stdin);
+    op = _getch();
+    op = toupper(op);
+    _putch(op);
+    Sleep(600);
+
