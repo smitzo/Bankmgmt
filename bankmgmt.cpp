@@ -832,3 +832,13 @@ void bank ::loan()
     _putch(op);
     Sleep(600);
 
+    cout << endl
+         << endl;
+
+    switch (op)
+    {
+    case '1':
+        char ch;
+        int month;
+        float loan;
+
