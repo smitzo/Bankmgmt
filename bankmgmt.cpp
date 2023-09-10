@@ -842,3 +842,22 @@ void bank ::loan()
         int month;
         float loan;
 
+        cout << "\t\t\t\t| Press 1 Personal Loan  (12%)" << endl;
+        cout << "\t\t\t\t| Press 2 Home     Loan  (08%)" << endl;
+        cout << "\t\t\t\t| Press 3 Car      Loan  (06%)" << endl;
+        cout << endl
+             << "\t\t\t\t| Enter Your Choice :- ";
+        fflush(stdin);
+        ch = _getch();
+        ch = toupper(ch);
+        _putch(ch);
+        Sleep(600);
+        cout << endl
+             << endl;
+
+        cout << "\t\t\t\t| Enter Ammount :- ";
+        cin >> loan;
+        loan_ammount += loan;
+        cout << "\t\t\t\t| Enter Month's :- ";
+        cin >> month;
+
