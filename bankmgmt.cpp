@@ -861,3 +861,15 @@ void bank ::loan()
         cout << "\t\t\t\t| Enter Month's :- ";
         cin >> month;
 
+        if (loan > 0)
+        {
+            switch (ch)
+            {
+            case '1':
+                loan_ammount += loan * (month / 12.0) * (12.0 / 100.0);
+                break;
+
+            case '2':
+                loan_ammount += loan * (month / 12.0) * (8.0 / 100.0);
+                break;
+
