@@ -873,3 +873,17 @@ void bank ::loan()
                 loan_ammount += loan * (month / 12.0) * (8.0 / 100.0);
                 break;
 
+            case '3':
+                loan_ammount += loan * (month / 12.0) * (6.0 / 100.0);
+                break;
+
+            default:
+                cout << endl
+                     << "\t\t\t\t|             -: Invalid Choice :-            |";
+            }
+        }
+        else
+        {
+            cout << "\t\t\t\t| Enter Valid Amount...";
+        }
+
