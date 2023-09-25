@@ -897,3 +897,27 @@ void bank ::loan()
 
         break;
 
+    case '2':
+        switch (acc_type)
+        {
+        case 'S':
+            if (loan_ammount <= s_balance)
+            {
+                s_balance -= loan_ammount;
+                loan_ammount -= loan_ammount;
+
+                cout << "\t\t\t\t| Loan Payed Successfull";
+                Sleep(500);
+                cout << " .";
+                Sleep(500);
+                cout << ".";
+                Sleep(500);
+                cout << ".";
+            }
+            else
+            {
+                Sleep(1500);
+                cout << "\t\t\t\t| Insufficient Balance";
+            }
+            break;
+
