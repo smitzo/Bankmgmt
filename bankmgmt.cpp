@@ -887,3 +887,13 @@ void bank ::loan()
             cout << "\t\t\t\t| Enter Valid Amount...";
         }
 
+        cout << "\t\t\t\t| Loan Successfull";
+        Sleep(500);
+        cout << " .";
+        Sleep(500);
+        cout << ".";
+        Sleep(500);
+        cout << ".";
+
+        break;
+
