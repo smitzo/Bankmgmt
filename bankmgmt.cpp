@@ -953,3 +953,11 @@ void bank ::loan()
     Sleep(2000);
 }
 
+void bank ::transfer()
+{
+    cout << endl;
+
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+    cout << "\t\t\t\t|                   Transfer                  |" << endl;
+    cout << "\t\t\t\t-----------------------------------------------" << endl;
+
