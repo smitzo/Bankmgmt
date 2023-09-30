@@ -961,3 +961,11 @@ void bank ::transfer()
     cout << "\t\t\t\t|                   Transfer                  |" << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
+    float ammount;
+    short account;
+
+    cout << "\t\t\t\t| Enter Account :- ";
+    cin >> account;
+    cout << "\t\t\t\t| Enter Ammount :- ";
+    cin >> ammount;
+
