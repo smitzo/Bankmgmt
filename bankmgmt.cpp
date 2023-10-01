@@ -975,3 +975,9 @@ void bank ::transfer()
     {
     case 'S':
 
+        if (ammount <= s_balance)
+        {
+            temp.file_open(account);
+
+            s_balance -= ammount;
+
