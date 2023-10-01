@@ -969,3 +969,9 @@ void bank ::transfer()
     cout << "\t\t\t\t| Enter Ammount :- ";
     cin >> ammount;
 
+    bank temp;
+
+    switch (acc_type)
+    {
+    case 'S':
+
