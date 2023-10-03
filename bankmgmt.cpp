@@ -992,3 +992,28 @@ void bank ::transfer()
                 break;
             }
 
+            temp.file_creation(account);
+
+            cout << "\t\t\t\t| Transfering";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << "." << endl;
+            Sleep(500);
+            cout << "\t\t\t\t| Money Transfered Successfully...";
+        }
+        else
+        {
+            cout << "\t\t\t\t| Not Enough Balance in Account";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+        }
+        break;
+
