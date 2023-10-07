@@ -1025,3 +1025,14 @@ void bank ::transfer()
 
             c_balance -= ammount;
 
+            switch (temp.acc_type)
+            {
+            case 'S':
+                temp.s_balance += ammount;
+                break;
+
+            case 'C':
+                temp.c_balance += ammount;
+                break;
+            }
+
