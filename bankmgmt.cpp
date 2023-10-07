@@ -1017,3 +1017,11 @@ void bank ::transfer()
         }
         break;
 
+    case 'C':
+
+        if (ammount <= c_balance)
+        {
+            temp.file_open(account);
+
+            c_balance -= ammount;
+
