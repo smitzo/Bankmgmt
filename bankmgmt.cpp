@@ -1066,3 +1066,24 @@ void bank ::transfer()
     Sleep(1500);
 }
 
+void bank ::enter()
+{
+    string TPIN;
+    string TPASS;
+    int attempt = 0;
+    char ch1;
+
+    do
+    {
+        cout << endl;
+        TPIN.clear();
+        cout << "\t\t\t\t| Enter     Pin    (4 Digit)      :-    ";
+        char p;
+        p = _getch();
+        while (p != 13)
+        {
+            TPIN.push_back(p);
+            cout << '*';
+            p = _getch();
+        }
+
