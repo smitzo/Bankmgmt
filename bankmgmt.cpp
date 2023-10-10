@@ -1098,3 +1098,12 @@ void bank ::enter()
 
                     ch1 = options(attempt);
 
+                    putdata();
+                } while (ch1 == 'Y');
+                break;
+
+            case 'C':
+                do
+                {
+                    putdata();
+
