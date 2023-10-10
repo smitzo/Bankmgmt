@@ -1087,3 +1087,14 @@ void bank ::enter()
             p = _getch();
         }
 
+        if (TPIN == OPIN)
+        {
+            switch (acc_type)
+            {
+            case 'S':
+                do
+                {
+                    putdata();
+
+                    ch1 = options(attempt);
+
