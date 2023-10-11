@@ -1107,3 +1107,17 @@ void bank ::enter()
                 {
                     putdata();
 
+                    ch1 = options(attempt);
+
+                    putdata();
+                } while (ch1 == 'Y');
+                break;
+            }
+        }
+        else
+        {
+            cout << "\n\n\t\t\t\t         X-X-X-XWrong PIN X-X-X-X" << endl;
+            attempt++;
+            cout << "\t\t\t\t        " << attempt << " Wrong Attempt [Max :- 3] " << endl;
+            Sleep(1000);
+
