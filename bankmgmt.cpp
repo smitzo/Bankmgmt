@@ -1121,3 +1121,27 @@ void bank ::enter()
             cout << "\t\t\t\t        " << attempt << " Wrong Attempt [Max :- 3] " << endl;
             Sleep(1000);
 
+            if (attempt == 3)
+            {
+                cout << endl;
+                TPASS.clear();
+                cout << "\t\t\t\t| Enter your Password           :-    ";
+                char p;
+                p = _getch();
+                while (p != 13)
+                {
+                    TPASS.push_back(p);
+                    cout << '*';
+                    p = _getch();
+                }
+                if (TPASS == OPASS)
+                {
+                    switch (acc_type)
+                    {
+                    case 'S':
+                        do
+                        {
+                            putdata();
+
+                            ch1 = options(attempt);
+
