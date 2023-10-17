@@ -1156,3 +1156,25 @@ void bank ::enter()
 
                             ch1 = options(attempt);
 
+                            putdata();
+                        } while (ch1 == 'Y');
+                        break;
+                    }
+                }
+                else
+                {
+                    cout << "\n\n\t\t\t\t     X-X-X-XWrong PASSWORD X-X-X-X" << endl;
+                    Sleep(1000);
+                }
+            }
+        }
+    } while (attempt < 3);
+}
+char bank ::options(int &a)
+{
+    char ch;
+
+    switch (acc_type)
+    {
+    case 'S':
+
