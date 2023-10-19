@@ -1178,3 +1178,23 @@ char bank ::options(int &a)
     {
     case 'S':
 
+        cout << endl
+             << "\t\t\t\t       -: Press 1 for Withdraw Money  :- " << endl;
+        cout << "\t\t\t\t       -: Press 2 for Deposit  Money  :- " << endl;
+        cout << "\t\t\t\t       -: Press 3 for Change Password :- " << endl;
+        cout << "\t\t\t\t       -: Press 4 for Change PIN      :- " << endl;
+        cout << "\t\t\t\t       -: Press 5 for Transfer Money  :- " << endl;
+        cout << "\t\t\t\t       -: Press 6 for Fix_Deposit...  :- " << endl;
+        cout << "\t\t\t\t       -: Press 7 for About Loan...   :- " << endl;
+        cout << "\t\t\t\t       -: Press 8 to View an Intrest  :- " << endl;
+        cout << "\t\t\t\t       -: Press 9 to Log Out          :- " << endl;
+        cout << endl
+             << "\t\t\t\t\t      Enter Your Choice :- ";
+
+        fflush(stdin);
+        ch = _getch();
+        ch = toupper(ch);
+        _putch(ch);
+        Sleep(1000);
+        cout << endl;
+
