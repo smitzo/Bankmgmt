@@ -1198,3 +1198,17 @@ char bank ::options(int &a)
         Sleep(1000);
         cout << endl;
 
+        switch (ch)
+        {
+        case '1':
+            withdraw();
+            file_creation();
+            return ('Y');
+            break;
+
+        case '2':
+            deposit();
+            file_creation();
+            return ('Y');
+            break;
+
