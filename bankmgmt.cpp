@@ -1212,3 +1212,23 @@ char bank ::options(int &a)
             return ('Y');
             break;
 
+        case '3':
+            cout << endl;
+            cout << "\t\t\t\t-----------------------------------------------" << endl;
+            PASSWORd();
+            cout << "\t\t\t\t-----------------------------------------------" << endl;
+            file_creation();
+            Sleep(1000);
+            return ('Y');
+            break;
+
+        case '4':
+            cout << endl;
+            cout << "\t\t\t\t-----------------------------------------------" << endl;
+            set_pin();
+            cout << "\t\t\t\t-----------------------------------------------" << endl;
+            file_creation();
+            Sleep(1000);
+            return ('Y');
+            break;
+
