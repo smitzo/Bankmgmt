@@ -1256,3 +1256,18 @@ char bank ::options(int &a)
             return ('Y');
             break;
 
+        case '9':
+            a = 3;
+            return ('N');
+            break;
+
+        default:
+            cout << endl
+                 << "\t\t\t\t|             -: Invalid Choice :-            |";
+            Sleep(2000);
+            return ('Y');
+        }
+        break;
+
+    case 'C':
+
