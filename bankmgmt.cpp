@@ -1323,3 +1323,15 @@ char bank ::options(int &a)
             return ('Y');
             break;
 
+        case '5':
+            transfer();
+            file_creation();
+            return ('Y');
+            break;
+
+        case '6':
+            loan();
+            file_creation();
+            return ('Y');
+            break;
+
