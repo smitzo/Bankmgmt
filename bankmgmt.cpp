@@ -1349,3 +1349,8 @@ char bank ::options(int &a)
         break;
     }
 
+    return ('\0');
+}
+
+short bank ::account;
+
