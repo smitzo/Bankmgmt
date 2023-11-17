@@ -1354,3 +1354,12 @@ char bank ::options(int &a)
 
 short bank ::account;
 
+int main()
+{
+    system("cls");
+
+    cout << fixed << setprecision(2);
+
+    int ch, op, n, m, choice;
+    char ch1, ch2;
+
