@@ -1367,3 +1367,25 @@ int main()
 
     ifstream open_file("Accounts.txt");
 
+    if (open_file.fail())
+    {
+        ofstream create_file("Accounts.txt");
+        m = 0;
+        create_file << m;
+        // open_file >> m;
+    }
+    else
+    {
+        open_file >> m;
+    }
+
+    cout << "\n\t\t\t\tChecking Data";
+    Sleep(500);
+    cout << ".";
+    Sleep(500);
+    cout << ".";
+    Sleep(500);
+    cout << "." << endl;
+    Sleep(500);
+    system("cls");
+
