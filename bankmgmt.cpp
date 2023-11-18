@@ -1398,3 +1398,11 @@ int main()
     cout << "\n\t\t\t\tIn which Data you want to open  :- ";
     cin >> choice;
 
+    switch (choice)
+    {
+    case 1:
+        system("cls");
+
+        cout << "\n\t\t\t\tHow many new Account's want to Create :- ";
+        cin >> n;
+
