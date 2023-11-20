@@ -1406,3 +1406,12 @@ int main()
         cout << "\n\t\t\t\tHow many new Account's want to Create :- ";
         cin >> n;
 
+        if (m > 0)
+        {
+            b = new bank[n + m];
+
+            // for (int i = 0; i < m; i++)
+            // {
+            //     b[i].file_open();
+            // }
+
