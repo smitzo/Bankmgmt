@@ -1415,3 +1415,23 @@ int main()
             //     b[i].file_open();
             // }
 
+            for (int i = m; i < m + n; i++)
+            {
+                system("cls");
+                b[i].getdata();
+                b[i].file_creation();
+            }
+        }
+        else
+        {
+            b = new bank[n];
+            for (int i = 0; i < n; i++)
+            {
+                system("cls");
+                b[i].getdata();
+                b[i].file_creation();
+            }
+        }
+
+        break;
+
