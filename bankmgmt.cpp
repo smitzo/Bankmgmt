@@ -1442,3 +1442,17 @@ int main()
 
             b = new bank[m];
 
+            // for (int i = 0; i < m; i++)
+            // {
+            //     b[i].file_open();
+            // }
+
+            do
+            {
+                for (int i = 0; i < m; i++)
+                {
+                    b[i].file_open();
+                }
+
+                system("cls");
+
