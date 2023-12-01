@@ -1435,3 +1435,10 @@ int main()
 
         break;
 
+    case 2:
+        if (m > 0)
+        {
+            system("cls");
+
+            b = new bank[m];
+
