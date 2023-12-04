@@ -1462,3 +1462,15 @@ int main()
                 cin >> op;
                 cout << endl;
 
+                if (op < m + 1 && op > 0)
+                {
+                    b[op - 1].enter();
+                }
+                else
+                {
+                    cout << "\n\t\t\t\tNo Bank Account Detected " << endl;
+                    Sleep(1500);
+                }
+
+                system("cls");
+
