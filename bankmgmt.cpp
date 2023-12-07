@@ -1474,3 +1474,31 @@ int main()
 
                 system("cls");
 
+                do
+                {
+                    cout << "\n\t\t\t\tChange Operating Account ? [Y/N]  :-    ";
+                    fflush(stdin);
+                    ch2 = _getch();
+                    ch2 = toupper(ch2);
+                    _putch(ch2);
+                    Sleep(1000);
+                } while (ch2 != 'Y' && ch2 != 'N');
+
+            } while (ch2 == 'Y');
+        }
+        else
+        {
+            system("cls");
+            cout << "\n\t\t\t\tNo Old Account Data Found";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << ".";
+            Sleep(500);
+            cout << "." << endl;
+            Sleep(2000);
+        }
+        break;
+    }
+    return 0;
+}
