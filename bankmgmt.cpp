@@ -9,9 +9,12 @@
 #include <iomanip>
 #include <string.h>
 #include <time.h>
-#include <conio.h>
+#include "console.h"
+#include <cctype>
 #include <string>
-#include <windows.h>
+#include <limits>
+#include <cmath>
+#include <stdexcept>
 #include <fstream>
 
 using namespace std;
