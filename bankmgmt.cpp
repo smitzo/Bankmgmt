@@ -493,7 +493,7 @@ void bank ::getdata()
 }
 void bank ::putdata()
 {
-    system("cls");
+    clear_screen();
 
     cout << endl;
 
@@ -1359,7 +1359,7 @@ short bank ::account;
 
 int main()
 {
-    system("cls");
+    clear_screen();
 
     cout << fixed << setprecision(2);
 
@@ -1390,7 +1390,7 @@ int main()
     Sleep(500);
     cout << "." << endl;
     Sleep(500);
-    system("cls");
+    clear_screen();
 
     cout << "\n\t\t\t\t" << m << " Old Account Data Found ";
 
@@ -1404,7 +1404,7 @@ int main()
     switch (choice)
     {
     case 1:
-        system("cls");
+        clear_screen();
 
         cout << "\n\t\t\t\tHow many new Account's want to Create :- ";
         cin >> n;
@@ -1420,7 +1420,7 @@ int main()
 
             for (int i = m; i < m + n; i++)
             {
-                system("cls");
+                clear_screen();
                 b[i].getdata();
                 b[i].file_creation();
             }
@@ -1430,7 +1430,7 @@ int main()
             b = new bank[n];
             for (int i = 0; i < n; i++)
             {
-                system("cls");
+                clear_screen();
                 b[i].getdata();
                 b[i].file_creation();
             }
@@ -1441,7 +1441,7 @@ int main()
     case 2:
         if (m > 0)
         {
-            system("cls");
+            clear_screen();
 
             b = new bank[m];
 
@@ -1457,7 +1457,7 @@ int main()
                     b[i].file_open();
                 }
 
-                system("cls");
+                clear_screen();
 
                 cout << "\n\t\t\t\tTotal Bank Account's              :-    " << m << endl;
 
@@ -1475,7 +1475,7 @@ int main()
                     Sleep(1500);
                 }
 
-                system("cls");
+                clear_screen();
 
                 do
                 {
@@ -1491,7 +1491,7 @@ int main()
         }
         else
         {
-            system("cls");
+            clear_screen();
             cout << "\n\t\t\t\tNo Old Account Data Found";
             Sleep(500);
             cout << ".";
