@@ -33,7 +33,7 @@ private:
     ifstream DATA;
 
     char acc_type;
-    float s_balance = 0, c_balance = 0, loan_ammount = 0, FD = 0;
+    double s_balance = 0, c_balance = 0, loan_ammount = 0, FD = 0;
     short age, acc;
 
     void acc_num_generator()
@@ -396,11 +396,11 @@ public:
         DATA.close();
     }
 
-    void passbook_c(float amount)
+    void passbook_c(double amount)
     {
         data.open("Passbook_" + to_string(acc) + ".txt");
     }
-    void passbook_o(float amount)
+    void passbook_o(double amount)
     {
         DATA.open("Passbook_" + to_string(acc) + ".txt");
     }
@@ -535,7 +535,7 @@ void bank ::withdraw()
     cout << "\t\t\t\t|                  Withdraw                   |" << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
-    float withdraw;
+    double withdraw;
 
     cout << "\t\t\t\t| Enter Ammount :- ";
     cin >> withdraw;
@@ -603,7 +603,7 @@ void bank ::deposit()
     cout << "\t\t\t\t|                   Deposit                   |" << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
-    float deposit;
+    double deposit;
     cout << "\t\t\t\t| Enter Ammount :- ";
     cin >> deposit;
 
@@ -656,7 +656,7 @@ void bank ::intrest(const int rate = 3)
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
     int m;
-    float intrest;
+    double intrest;
 
     cout << "\t\t\t\t| Enter Months :- ";
     cin >> m;
@@ -696,7 +696,7 @@ void bank ::fix_deposit()
         if (acc_type == 'S')
         {
             int month, ch;
-            float ammount;
+            double ammount;
 
             cout << "\n\t\t\t\t1. Intrest on 12 Month to 24 Month :: 5% " << endl;
             cout << "\t\t\t\t2. Intrest on 24 Month to 36 Month :: 6% " << endl;
@@ -843,7 +843,7 @@ void bank ::loan()
     case '1':
         char ch;
         int month;
-        float loan;
+        double loan;
 
         cout << "\t\t\t\t| Press 1 Personal Loan  (12%)" << endl;
         cout << "\t\t\t\t| Press 2 Home     Loan  (08%)" << endl;
@@ -964,7 +964,7 @@ void bank ::transfer()
     cout << "\t\t\t\t|                   Transfer                  |" << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
-    float ammount;
+    double ammount;
     short account;
 
     cout << "\t\t\t\t| Enter Account :- ";
