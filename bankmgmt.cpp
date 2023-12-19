@@ -38,7 +38,6 @@ private:
 
     void acc_num_generator()
     {
-        srand(time(0));
 
         const string range = "0123456789";
         string number;
@@ -1359,6 +1358,7 @@ int bank ::account;
 
 int main()
 {
+    srand(static_cast<unsigned>(time(nullptr)));
     clear_screen();
 
     cout << fixed << setprecision(2);
