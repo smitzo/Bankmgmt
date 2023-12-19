@@ -32,9 +32,9 @@ private:
     ofstream data;
     ifstream DATA;
 
-    char acc_type;
+    char acc_type = '\0';
     double s_balance = 0, c_balance = 0, loan_ammount = 0, FD = 0;
-    short age, acc;
+    int age = 0, acc = 0;
 
     void acc_num_generator()
     {
@@ -159,7 +159,7 @@ private:
         }
     }
 
-    static short account;
+    static int account;
 
     char options(int &);
 
@@ -1355,7 +1355,7 @@ char bank ::options(int &a)
     return ('\0');
 }
 
-short bank ::account;
+int bank ::account;
 
 int main()
 {
