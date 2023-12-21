@@ -132,29 +132,12 @@ private:
     }
     void correction(string &cor)
     {
-        int i, j;
-        for (i = 0; i < cor.length(); i++)
+        bool first_letter = true;
+        for (char &letter : cor)
         {
-            if (i == 0)
-            {
-                cor[i] = toupper(cor[i]);
-            }
-            else
-            {
-                j = i;
-                do
-                {
-                    if (cor[i - 1] == ' ')
-                    {
-                        cor[i] = toupper(cor[i]);
-                    }
-                    else
-                    {
-                        cor[i] = tolower(cor[i]);
-                    }
-                    j++;
-                } while (cor[j - 1] == ' ');
-            }
+            const unsigned char value = static_cast<unsigned char>(letter);
+            letter = static_cast<char>(first_letter ? toupper(value) : tolower(value));
+            first_letter = letter == ' ';
         }
     }
 
