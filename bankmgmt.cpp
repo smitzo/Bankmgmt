@@ -84,51 +84,12 @@ private:
     }
     void set_pin()
     {
-        bool count;
-
-        OPIN.clear();
-
         do
         {
-            do
-            {
-                cout << "\t\t\t\t| Enter NEW Pin    (4 Digit)    :-  ";
-                cin >> OPIN;
-
-                if (OPIN.length() == 4)
-                {
-                    for (int i = 0; i < OPIN.length(); i++)
-                    {
-                        if (isdigit(OPIN[i]) == false)
-                        {
-                            count = false;
-                            break;
-                        }
-                        else
-                        {
-                            count = true;
-                        }
-                    }
-                }
-                else
-                {
-                    break;
-                }
-            } while (count == false);
-
-        } while (OPIN.length() != 4);
-
-        cout << "\t\t\t\t| Adding PIN";
-        Sleep(500);
-        cout << ".";
-        Sleep(500);
-        cout << ".";
-        Sleep(500);
-        cout << ".";
-        Sleep(500);
-        cout << "  Added...";
-        cout << endl;
-        Sleep(500);
+            cout << "Enter new PIN (4 digits): ";
+            if (!(cin >> OPIN)) throw runtime_error("Input ended");
+        } while (OPIN.size() != 4 || OPIN.find_first_not_of("0123456789") != string::npos);
+        cout << "PIN updated" << endl;
     }
     void correction(string &cor)
     {
