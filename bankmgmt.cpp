@@ -19,6 +19,23 @@
 
 using namespace std;
 
+template <typename T>
+bool read_number(T &value)
+{
+    if (cin >> value) return true;
+    if (cin.eof()) throw runtime_error("Input ended");
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "Please enter a valid number" << endl;
+    return false;
+}
+
+bool read_amount(double &value)
+{
+    return read_number(value) && isfinite(value) && value > 0;
+}
+
+
 
 
 class bank
