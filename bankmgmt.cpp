@@ -498,7 +498,7 @@ void bank ::withdraw()
     double withdraw;
 
     cout << "\t\t\t\t| Enter Ammount :- ";
-    cin >> withdraw;
+    if (!read_amount(withdraw)) return;
 
     if (withdraw > 0)
     {
