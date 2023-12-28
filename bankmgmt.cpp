@@ -565,7 +565,7 @@ void bank ::deposit()
 
     double deposit;
     cout << "\t\t\t\t| Enter Ammount :- ";
-    cin >> deposit;
+    if (!read_amount(deposit)) return;
 
     if (deposit > 0)
     {
