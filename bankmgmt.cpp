@@ -925,12 +925,12 @@ void bank ::transfer()
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
     double ammount;
-    short account;
+    int account;
 
     cout << "\t\t\t\t| Enter Account :- ";
-    cin >> account;
+    if (!read_number(account) || account <= 0) return;
     cout << "\t\t\t\t| Enter Ammount :- ";
-    cin >> ammount;
+    if (!read_amount(ammount)) return;
 
     bank temp;
 
