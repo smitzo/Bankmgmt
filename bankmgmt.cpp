@@ -932,6 +932,11 @@ void bank ::transfer()
     cout << "\t\t\t\t| Enter Ammount :- ";
     if (!read_amount(ammount)) return;
 
+    if (account == acc)
+    {
+        cout << "Choose a different account" << endl;
+        return;
+    }
     bank temp;
 
     switch (acc_type)
