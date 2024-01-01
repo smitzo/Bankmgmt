@@ -136,10 +136,9 @@ public:
     void getdata();
     void enter();
 
-    bank()
+    explicit bank(bool assign_number = true)
     {
-        account++;
-        acc = account;
+        if (assign_number) acc = ++account;
 
         // data.open("Accounts.txt");
         // data << account;
@@ -937,7 +936,7 @@ void bank ::transfer()
         cout << "Choose a different account" << endl;
         return;
     }
-    bank temp;
+    bank temp(false);
 
     switch (acc_type)
     {
