@@ -288,71 +288,39 @@ public:
         data.close();
     }
 
-    void file_open()
+    bool file_open()
     {
-        DATA.open("Account_" + to_string(acc) + ".txt");
-
-        DATA >> first;
-        DATA >> middle;
-        DATA >> last;
-        DATA >> age;
-        DATA >> OPASS;
-        DATA >> OPIN;
-        DATA >> acc_type;
-
-        switch (acc_type)
-        {
-        case 'S':
-            DATA >> acc_number;
-            DATA >> s_balance;
-            DATA >> FD;
-            DATA >> loan_ammount;
-
-            break;
-
-        case 'C':
-
-            DATA >> acc_number;
-            DATA >> c_balance;
-            DATA >> loan_ammount;
-
-            break;
-        }
-
-        DATA.close();
+        return file_open(acc);
     }
-    void file_open(int acount)
+    bool file_open(int number)
     {
-        DATA.open("Account_" + to_string(acount) + ".txt");
-
-        DATA >> first;
-        DATA >> middle;
-        DATA >> last;
-        DATA >> age;
-        DATA >> OPASS;
-        DATA >> OPIN;
-        DATA >> acc_type;
-
-        switch (acc_type)
+        ifstream input("Account_" + to_string(number) + ".txt");
+        bank loaded(false);
+        if (!(input >> loaded.first >> loaded.middle >> loaded.last >> loaded.age
+                    >> loaded.OPASS >> loaded.OPIN >> loaded.acc_type >> loaded.acc_number))
+            return false;
+        if (loaded.acc_type == 'S')
         {
-        case 'S':
-            DATA >> acc_number;
-            DATA >> s_balance;
-            DATA >> FD;
-            DATA >> loan_ammount;
-
-            break;
-
-        case 'C':
-
-            DATA >> acc_number;
-            DATA >> c_balance;
-            DATA >> loan_ammount;
-
-            break;
+            if (!(input >> loaded.s_balance >> loaded.FD >> loaded.loan_ammount)) return false;
         }
-
-        DATA.close();
+        else if (loaded.acc_type == 'C')
+        {
+            if (!(input >> loaded.c_balance >> loaded.loan_ammount)) return false;
+        }
+        else return false;
+        first = loaded.first;
+        middle = loaded.middle;
+        last = loaded.last;
+        age = loaded.age;
+        OPASS = loaded.OPASS;
+        OPIN = loaded.OPIN;
+        acc_type = loaded.acc_type;
+        acc_number = loaded.acc_number;
+        s_balance = loaded.s_balance;
+        c_balance = loaded.c_balance;
+        FD = loaded.FD;
+        loan_ammount = loaded.loan_ammount;
+        return true;
     }
 
     void passbook_c(double amount)
