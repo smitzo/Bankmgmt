@@ -905,6 +905,11 @@ void bank ::transfer()
         return;
     }
     bank temp(false);
+    if (!temp.file_open(account))
+    {
+        cout << "Account could not be loaded" << endl;
+        return;
+    }
 
     switch (acc_type)
     {
@@ -912,7 +917,6 @@ void bank ::transfer()
 
         if (ammount <= s_balance)
         {
-            temp.file_open(account);
 
             s_balance -= ammount;
 
@@ -956,7 +960,6 @@ void bank ::transfer()
 
         if (ammount <= c_balance)
         {
-            temp.file_open(account);
 
             c_balance -= ammount;
 
