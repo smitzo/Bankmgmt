@@ -308,6 +308,12 @@ public:
             if (!(input >> loaded.c_balance >> loaded.loan_ammount)) return false;
         }
         else return false;
+        if (loaded.age <= 0 || loaded.age > 120 || loaded.OPASS.size() < 5
+            || loaded.OPIN.size() != 4
+            || loaded.OPIN.find_first_not_of("0123456789") != string::npos)
+            return false;
+        for (double amount : {loaded.s_balance, loaded.c_balance, loaded.FD, loaded.loan_ammount})
+            if (!isfinite(amount) || amount < 0) return false;
         first = loaded.first;
         middle = loaded.middle;
         last = loaded.last;
