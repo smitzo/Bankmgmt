@@ -148,6 +148,7 @@ public:
     void file_creation()
     {
         data.open("Account_" + to_string(acc) + ".txt");
+        data << setprecision(2);
 
         // data << "First Name      :- " << first << endl;
         // data << "Middle Name     :- " << middle << endl;
@@ -232,6 +233,7 @@ public:
     void file_creation(int acount)
     {
         data.open("Account_" + to_string(acount) + ".txt");
+        data << fixed << setprecision(2);
 
         data << first << endl;
         data << middle << endl;
