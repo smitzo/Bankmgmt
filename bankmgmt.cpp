@@ -145,149 +145,27 @@ public:
         // data.close();
     }
 
-    void file_creation()
+    bool file_creation()
     {
-        data.open("Account_" + to_string(acc) + ".txt");
-        data << setprecision(2);
-
-        // data << "First Name      :- " << first << endl;
-        // data << "Middle Name     :- " << middle << endl;
-        // data << "Last Name       :- " << last << endl;
-        // data << "Age             :- " << age << endl;
-        // data << "Password        :- " << OPASS << endl;
-        // data << "Pin             :- " << OPIN << endl;
-        // switch (acc_type)
-        // {
-        // case 'S':
-        //     data << "Account Type    :- " << acc_type << "aving" << endl;
-        //     data << "Account Number  :- " << acc_number << endl;
-        //     data << "Account Balance :- " << s_balance << endl;
-        //     if (loan_ammount > 0)
-        //     {
-        //         data << "Loan Ammount    :-" << loan_ammount << endl;
-        //     }
-        //     break;
-        // case 'C':
-        //     data << "Account Type    :- " << acc_type << "urrent" << endl;
-        //     data << "Account Number  :- " << acc_number << endl;
-        //     data << "Account Balance :- " << c_balance << endl;
-        //     if (loan_ammount > 0)
-        //     {
-        //         data << "Loan Ammount    :-" << loan_ammount << endl;
-        //     }
-
-        data << first << endl;
-        data << middle << endl;
-        data << last << endl;
-        data << age << endl;
-        data << OPASS << endl;
-        data << OPIN << endl;
-
-        switch (acc_type)
-        {
-        case 'S':
-            data << acc_type << endl;
-            data << acc_number << endl;
-            data << fixed << s_balance << endl;
-
-            if (FD > 0)
-            {
-                data << FD << endl;
-            }
-            else
-            {
-                FD = 0;
-                data << fixed << FD << endl;
-            }
-            if (loan_ammount > 0)
-            {
-                data << fixed << loan_ammount << endl;
-            }
-            else
-            {
-                loan_ammount = 0;
-                data << fixed << loan_ammount << endl;
-            }
-            break;
-
-        case 'C':
-            data << acc_type << endl;
-            data << acc_number << endl;
-            data << fixed << c_balance << endl;
-
-            if (loan_ammount > 0)
-            {
-                data << fixed << loan_ammount << endl;
-            }
-            else
-            {
-                loan_ammount = 0;
-                data << fixed << loan_ammount << endl;
-            }
-
-            break;
-        }
-
-        data.close();
+        return file_creation(acc);
     }
-    void file_creation(int acount)
+    bool file_creation(int number)
     {
-        data.open("Account_" + to_string(acount) + ".txt");
-        data << fixed << setprecision(2);
-
-        data << first << endl;
-        data << middle << endl;
-        data << last << endl;
-        data << age << endl;
-        data << OPASS << endl;
-        data << OPIN << endl;
-
-        switch (acc_type)
+        ofstream output("Account_" + to_string(number) + ".txt");
+        if (!output)
         {
-        case 'S':
-            data << acc_type << endl;
-            data << acc_number << endl;
-            data << fixed << s_balance << endl;
-
-            if (FD > 0)
-            {
-                data << FD << endl;
-            }
-            else
-            {
-                FD = 0;
-                data << fixed << FD << endl;
-            }
-            if (loan_ammount > 0)
-            {
-                data << fixed << loan_ammount << endl;
-            }
-            else
-            {
-                loan_ammount = 0;
-                data << fixed << loan_ammount << endl;
-            }
-            break;
-
-        case 'C':
-            data << acc_type << endl;
-            data << acc_number << endl;
-            data << c_balance << endl;
-
-            if (loan_ammount > 0)
-            {
-                data << fixed << loan_ammount << endl;
-            }
-            else
-            {
-                loan_ammount = 0;
-                data << fixed << loan_ammount << endl;
-            }
-
-            break;
+            cout << "Account could not be saved" << endl;
+            return false;
         }
-
-        data.close();
+        output << fixed << setprecision(2);
+        output << first << '\n' << middle << '\n' << last << '\n' << age << '\n'
+               << OPASS << '\n' << OPIN << '\n' << acc_type << '\n' << acc_number << '\n';
+        if (acc_type == 'S') output << s_balance << '\n' << FD << '\n';
+        else output << c_balance << '\n';
+        output << loan_ammount << '\n';
+        output.close();
+        if (!output) cout << "Account could not be saved" << endl;
+        return static_cast<bool>(output);
     }
 
     bool file_open()
