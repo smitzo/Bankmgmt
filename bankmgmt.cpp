@@ -804,7 +804,6 @@ void bank ::transfer()
         if (ammount <= s_balance)
         {
 
-            s_balance -= ammount;
 
             switch (temp.acc_type)
             {
@@ -817,7 +816,8 @@ void bank ::transfer()
                 break;
             }
 
-            temp.file_creation(account);
+            if (!temp.file_creation(account)) return;
+            s_balance -= ammount;
 
             cout << "\t\t\t\t| Transfering";
             Sleep(500);
@@ -847,7 +847,6 @@ void bank ::transfer()
         if (ammount <= c_balance)
         {
 
-            c_balance -= ammount;
 
             switch (temp.acc_type)
             {
@@ -860,7 +859,8 @@ void bank ::transfer()
                 break;
             }
 
-            temp.file_creation(account);
+            if (!temp.file_creation(account)) return;
+            c_balance -= ammount;
 
             cout << "\t\t\t\t| Transfering";
             Sleep(500);
