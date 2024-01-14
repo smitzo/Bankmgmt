@@ -472,7 +472,7 @@ void bank ::intrest(const int rate = 3)
     double intrest;
 
     cout << "\t\t\t\t| Enter Months :- ";
-    cin >> m;
+    if (!read_number(m) || m <= 0 || m > 1200) return;
 
     intrest = s_balance * (m / 12.0) * (rate / 100.0);
 
