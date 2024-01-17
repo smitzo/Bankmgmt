@@ -517,7 +517,7 @@ void bank ::fix_deposit()
             cout << "\n\t\t\t\tNote Senior Cityzen get extra 0.5% Intrest  " << endl;
 
             cout << "\n\t\t\t\tEnter Ammount          :-    ";
-            cin >> ammount;
+            if (!read_amount(ammount)) return;
 
             if (ammount > 0)
             {
@@ -525,7 +525,11 @@ void bank ::fix_deposit()
                 {
 
                     cout << "\t\t\t\tEnter Month            :-    ";
-                    cin >> month;
+                    if (!read_number(month) || month < 12 || month > 48)
+                    {
+                        cout << "Choose 12 to 48 months" << endl;
+                        return;
+                    }
 
                     if (month >= 12 && month < 24)
                         ch = 1;
