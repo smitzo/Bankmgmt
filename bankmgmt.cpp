@@ -552,7 +552,7 @@ void bank ::fix_deposit()
                         }
                         else
                         {
-                            FD += FD * (month / 12.0) * (5 / 100.0);
+                            FD += ammount * (month / 12.0) * (5 / 100.0);
                             cout << "\n\t\t\t\tAmmount After " << month << " Month's :- " << FD;
                         }
                         break;
