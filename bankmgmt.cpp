@@ -676,10 +676,9 @@ void bank ::loan()
              << endl;
 
         cout << "\t\t\t\t| Enter Ammount :- ";
-        cin >> loan;
-        loan_ammount += loan;
+        if (!read_amount(loan)) return;
         cout << "\t\t\t\t| Enter Month's :- ";
-        cin >> month;
+        if (!read_number(month) || month <= 0 || month > 600) return;
 
         if (loan > 0)
         {
