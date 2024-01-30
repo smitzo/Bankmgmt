@@ -680,6 +680,12 @@ void bank ::loan()
         cout << "\t\t\t\t| Enter Month's :- ";
         if (!read_number(month) || month <= 0 || month > 600) return;
 
+        if (ch != '1' && ch != '2' && ch != '3')
+        {
+            cout << "Invalid loan choice" << endl;
+            return;
+        }
+        loan_ammount += loan;
         if (loan > 0)
         {
             switch (ch)
