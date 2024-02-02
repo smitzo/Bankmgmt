@@ -686,6 +686,8 @@ void bank ::loan()
             return;
         }
         loan_ammount += loan;
+        if (acc_type == 'S') s_balance += loan;
+        else if (acc_type == 'C') c_balance += loan;
         if (loan > 0)
         {
             switch (ch)
