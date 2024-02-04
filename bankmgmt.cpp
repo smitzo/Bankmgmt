@@ -725,6 +725,11 @@ void bank ::loan()
         break;
 
     case '2':
+        if (loan_ammount <= 0)
+        {
+            cout << "No loan to repay" << endl;
+            return;
+        }
         switch (acc_type)
         {
         case 'S':
