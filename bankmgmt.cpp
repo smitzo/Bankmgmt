@@ -242,8 +242,8 @@ void bank ::getdata()
     do
     {
         cout << "\t\t\t\t| Enter Your Age                :-  ";
-        cin >> age;
-    } while (age <= 0);
+        if (!read_number(age)) age = 0;
+    } while (age <= 0 || age > 120);
 
     cout << endl;
     PASSWORd();
