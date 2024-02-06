@@ -1239,7 +1239,7 @@ int main()
     cout << "\n\t\t\t\tPress 2 For  Use  Old  Account Data ";
     cout << endl;
     cout << "\n\t\t\t\tIn which Data you want to open  :- ";
-    cin >> choice;
+    if (!read_number(choice) || (choice != 1 && choice != 2)) return 1;
 
     switch (choice)
     {
