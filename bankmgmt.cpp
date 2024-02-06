@@ -269,7 +269,8 @@ void bank ::getdata()
             cout << acc_number << endl;
 
             cout << "\n\t\t\t\t| Enter Saving Account Balance  :-  ";
-            cin >> s_balance;
+            while (!read_number(s_balance) || !isfinite(s_balance) || s_balance < 0)
+                cout << "Enter a nonnegative balance: ";
 
             break;
 
@@ -280,7 +281,8 @@ void bank ::getdata()
             cout << acc_number << endl;
 
             cout << "\n\t\t\t\t| Enter Current Account Balance :-  ";
-            cin >> c_balance;
+            while (!read_number(c_balance) || !isfinite(c_balance) || c_balance < 0)
+                cout << "Enter a nonnegative balance: ";
 
             break;
         }
