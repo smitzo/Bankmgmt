@@ -1206,7 +1206,7 @@ int main()
     int ch, op, n, m, choice;
     char ch1, ch2;
 
-    bank *b;
+    bank *b = nullptr;
 
     ifstream open_file("Accounts.txt");
 
@@ -1347,5 +1347,6 @@ int main()
         }
         break;
     }
+    delete[] b;
     return 0;
 }
