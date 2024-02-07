@@ -1247,7 +1247,7 @@ int main()
         clear_screen();
 
         cout << "\n\t\t\t\tHow many new Account's want to Create :- ";
-        cin >> n;
+        if (!read_number(n) || n <= 0 || n > 1000) return 1;
 
         if (m > 0)
         {
