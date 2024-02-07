@@ -1219,7 +1219,11 @@ int main()
     }
     else
     {
-        open_file >> m;
+        if (!(open_file >> m) || m < 0 || m > 100000)
+        {
+            cerr << "Invalid account count" << endl;
+            return 1;
+        }
     }
 
     cout << "\n\t\t\t\tChecking Data";
