@@ -85,7 +85,7 @@ private:
         while (OPASS.length() <= 4)
         {
             cout << "\t\t\t\t| Enter NEW Password            :-  ";
-            cin >> OPASS;
+            if (!(cin >> OPASS)) throw runtime_error("Input ended");
         }
 
         cout << "\t\t\t\t| Adding Password";
@@ -1197,7 +1197,7 @@ char bank ::options(int &a)
 
 int bank ::account;
 
-int main()
+int run_bank()
 {
     srand(static_cast<unsigned>(time(nullptr)));
     clear_screen();
@@ -1349,4 +1349,14 @@ int main()
         break;
     }
     return 0;
+}
+
+int main()
+{
+    try { return run_bank(); }
+    catch (const exception &error)
+    {
+        cerr << error.what() << endl;
+        return 1;
+    }
 }
