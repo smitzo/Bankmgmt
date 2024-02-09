@@ -16,6 +16,7 @@
 #include <cmath>
 #include <stdexcept>
 #include <fstream>
+#include <memory>
 
 using namespace std;
 
@@ -1206,7 +1207,7 @@ int main()
     int ch, op, n, m, choice;
     char ch1, ch2;
 
-    bank *b = nullptr;
+    unique_ptr<bank[]> b;
 
     ifstream open_file("Accounts.txt");
 
@@ -1255,7 +1256,7 @@ int main()
 
         if (m > 0)
         {
-            b = new bank[n + m];
+            b.reset(new bank[n + m]);
 
             // for (int i = 0; i < m; i++)
             // {
@@ -1271,7 +1272,7 @@ int main()
         }
         else
         {
-            b = new bank[n];
+            b.reset(new bank[n]);
             for (int i = 0; i < n; i++)
             {
                 clear_screen();
@@ -1287,7 +1288,7 @@ int main()
         {
             clear_screen();
 
-            b = new bank[m];
+            b.reset(new bank[m]);
 
             // for (int i = 0; i < m; i++)
             // {
@@ -1347,6 +1348,5 @@ int main()
         }
         break;
     }
-    delete[] b;
     return 0;
 }
