@@ -31,6 +31,14 @@ bool read_number(T &value)
     return false;
 }
 
+char read_choice()
+{
+    int value;
+    do { value = _getch(); } while (value == ' ' || value == '\r' || value == '\n');
+    if (value == EOF) throw runtime_error("Input ended");
+    return static_cast<char>(toupper(static_cast<unsigned char>(value)));
+}
+
 bool read_amount(double &value)
 {
     return read_number(value) && isfinite(value) && value > 0;
@@ -255,9 +263,7 @@ void bank ::getdata()
     do
     {
         cout << "\t\t\t\t| Enter Account Type [S/C]      :-  ";
-        fflush(stdin);
-        acc_type = _getch();
-        acc_type = toupper(acc_type);
+        acc_type = read_choice();
         _putch(acc_type);
         cout << endl;
 
@@ -499,9 +505,7 @@ void bank ::fix_deposit()
          << "\t\t\t\t| Enter Your Choice :- ";
 
     char ch;
-    fflush(stdin);
-    ch = _getch();
-    ch = toupper(ch);
+    ch = read_choice();
     _putch(ch);
     Sleep(600);
     cout << endl;
@@ -649,9 +653,7 @@ void bank ::loan()
          << "\t\t\t\t| Enter Your Choice :- ";
 
     char op;
-    fflush(stdin);
-    op = _getch();
-    op = toupper(op);
+    op = read_choice();
     _putch(op);
     Sleep(600);
 
@@ -670,9 +672,7 @@ void bank ::loan()
         cout << "\t\t\t\t| Press 3 Car      Loan  (06%)" << endl;
         cout << endl
              << "\t\t\t\t| Enter Your Choice :- ";
-        fflush(stdin);
-        ch = _getch();
-        ch = toupper(ch);
+        ch = read_choice();
         _putch(ch);
         Sleep(600);
         cout << endl
@@ -1034,9 +1034,7 @@ char bank ::options(int &a)
         cout << endl
              << "\t\t\t\t\t      Enter Your Choice :- ";
 
-        fflush(stdin);
-        ch = _getch();
-        ch = toupper(ch);
+        ch = read_choice();
         _putch(ch);
         Sleep(1000);
         cout << endl;
@@ -1125,9 +1123,7 @@ char bank ::options(int &a)
         cout << endl
              << "\t\t\t\t\t      Enter Your Choice :- ";
 
-        fflush(stdin);
-        ch = _getch();
-        ch = toupper(ch);
+        ch = read_choice();
         _putch(ch);
         Sleep(1000);
         cout << endl;
@@ -1325,9 +1321,7 @@ int run_bank()
                 do
                 {
                     cout << "\n\t\t\t\tChange Operating Account ? [Y/N]  :-    ";
-                    fflush(stdin);
-                    ch2 = _getch();
-                    ch2 = toupper(ch2);
+                                ch2 = read_choice();
                     _putch(ch2);
                     Sleep(1000);
                 } while (ch2 != 'Y' && ch2 != 'N');
