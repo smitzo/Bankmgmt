@@ -39,6 +39,26 @@ char read_choice()
     return static_cast<char>(toupper(static_cast<unsigned char>(value)));
 }
 
+string read_secret()
+{
+    string value;
+    while (true)
+    {
+        int ch = _getch();
+        if (ch == EOF) throw runtime_error("Input ended");
+        if (ch == '\r' || ch == '\n') { if (value.empty()) continue; return value; }
+        if (ch == 8 || ch == 127)
+        {
+            if (!value.empty()) { value.pop_back(); cout << "\b \b"; }
+        }
+        else if (value.size() < 128)
+        {
+            value.push_back(static_cast<char>(ch));
+            cout << '*';
+        }
+    }
+}
+
 bool read_amount(double &value)
 {
     return read_number(value) && isfinite(value) && value > 0;
@@ -921,14 +941,7 @@ void bank ::enter()
         cout << endl;
         TPIN.clear();
         cout << "\t\t\t\t| Enter     Pin    (4 Digit)      :-    ";
-        char p;
-        p = _getch();
-        while (p != 13)
-        {
-            TPIN.push_back(p);
-            cout << '*';
-            p = _getch();
-        }
+        TPIN = read_secret();
 
         if (TPIN == OPIN)
         {
@@ -969,14 +982,7 @@ void bank ::enter()
                 cout << endl;
                 TPASS.clear();
                 cout << "\t\t\t\t| Enter your Password           :-    ";
-                char p;
-                p = _getch();
-                while (p != 13)
-                {
-                    TPASS.push_back(p);
-                    cout << '*';
-                    p = _getch();
-                }
+                TPASS = read_secret();
                 if (TPASS == OPASS)
                 {
                     switch (acc_type)
