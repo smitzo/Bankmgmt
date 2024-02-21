@@ -1207,7 +1207,7 @@ int run_bank()
     cout << fixed << setprecision(2);
 
     int ch, op, n, m, choice;
-    char ch1, ch2;
+    char ch2 = 'Y';
 
     unique_ptr<bank[]> b;
 
@@ -1301,7 +1301,11 @@ int run_bank()
             {
                 for (int i = 0; i < m; i++)
                 {
-                    b[i].file_open();
+                    if (!b[i].file_open())
+                    {
+                        cerr << "Could not load account " << i + 1 << endl;
+                        return 1;
+                    }
                 }
 
                 clear_screen();
@@ -1309,7 +1313,7 @@ int run_bank()
                 cout << "\n\t\t\t\tTotal Bank Account's              :-    " << m << endl;
 
                 cout << "\n\t\t\t\tEnter Account you want to Operate :-    ";
-                cin >> op;
+                if (!read_number(op)) continue;
                 cout << endl;
 
                 if (op < m + 1 && op > 0)
