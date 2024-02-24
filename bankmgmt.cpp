@@ -345,7 +345,7 @@ void bank ::putdata()
 
     cout << endl;
 
-    char temp = middle[0];
+    char temp = middle.empty() ? '-' : middle[0];
     usr_name = first + " " + temp + "." + " " + last;
 
     cout << "\t\t\t\tUser Name                :-  " << setw(18) << usr_name << endl;
