@@ -76,7 +76,6 @@ private:
     string OPIN;
 
     ofstream data;
-    ifstream DATA;
 
     char acc_type = '\0';
     double s_balance = 0, c_balance = 0, loan_ammount = 0, FD = 0;
@@ -158,7 +157,6 @@ private:
     void intrest(const int);
     void fix_deposit();
     void loan();
-    void safe();
     void transfer();
 
 public:
@@ -238,14 +236,6 @@ public:
         return true;
     }
 
-    void passbook_c(double amount)
-    {
-        data.open("Passbook_" + to_string(acc) + ".txt");
-    }
-    void passbook_o(double amount)
-    {
-        DATA.open("Passbook_" + to_string(acc) + ".txt");
-    }
 };
 
 void bank ::getdata()
@@ -1206,7 +1196,7 @@ int run_bank()
 
     cout << fixed << setprecision(2);
 
-    int ch, op, n, m, choice;
+    int op, n, m, choice;
     char ch2 = 'Y';
 
     unique_ptr<bank[]> b;
