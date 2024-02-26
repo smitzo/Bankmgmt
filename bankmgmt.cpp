@@ -166,10 +166,6 @@ public:
     explicit bank(bool assign_number = true)
     {
         if (assign_number) acc = ++account;
-
-        // data.open("Accounts.txt");
-        // data << account;
-        // data.close();
     }
 
     bool file_creation()
@@ -1208,7 +1204,6 @@ int run_bank()
         ofstream create_file("Accounts.txt");
         m = 0;
         create_file << m;
-        // open_file >> m;
     }
     else
     {
@@ -1249,11 +1244,7 @@ int run_bank()
         if (m > 0)
         {
             b.reset(new bank[n + m]);
-
-            // for (int i = 0; i < m; i++)
-            // {
             //     b[i].file_open();
-            // }
 
             for (int i = m; i < m + n; i++)
             {
@@ -1281,11 +1272,7 @@ int run_bank()
             clear_screen();
 
             b.reset(new bank[m]);
-
-            // for (int i = 0; i < m; i++)
-            // {
             //     b[i].file_open();
-            // }
 
             do
             {
