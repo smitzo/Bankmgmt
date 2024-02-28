@@ -78,7 +78,7 @@ private:
     ofstream data;
 
     char acc_type = '\0';
-    double s_balance = 0, c_balance = 0, loan_ammount = 0, FD = 0;
+    double s_balance = 0, c_balance = 0, loan_amount = 0, FD = 0;
     int age = 0, acc = 0;
 
     void acc_num_generator()
@@ -154,7 +154,7 @@ private:
     void putdata();
     void withdraw();
     void deposit();
-    void intrest(const int);
+    void interest(const int);
     void fix_deposit();
     void loan();
     void transfer();
@@ -185,7 +185,7 @@ public:
                << OPASS << '\n' << OPIN << '\n' << acc_type << '\n' << acc_number << '\n';
         if (acc_type == 'S') output << s_balance << '\n' << FD << '\n';
         else output << c_balance << '\n';
-        output << loan_ammount << '\n';
+        output << loan_amount << '\n';
         output.close();
         if (!output) cout << "Account could not be saved" << endl;
         return static_cast<bool>(output);
@@ -204,18 +204,18 @@ public:
             return false;
         if (loaded.acc_type == 'S')
         {
-            if (!(input >> loaded.s_balance >> loaded.FD >> loaded.loan_ammount)) return false;
+            if (!(input >> loaded.s_balance >> loaded.FD >> loaded.loan_amount)) return false;
         }
         else if (loaded.acc_type == 'C')
         {
-            if (!(input >> loaded.c_balance >> loaded.loan_ammount)) return false;
+            if (!(input >> loaded.c_balance >> loaded.loan_amount)) return false;
         }
         else return false;
         if (loaded.age <= 0 || loaded.age > 120 || loaded.OPASS.size() < 5
             || loaded.OPIN.size() != 4
             || loaded.OPIN.find_first_not_of("0123456789") != string::npos)
             return false;
-        for (double amount : {loaded.s_balance, loaded.c_balance, loaded.FD, loaded.loan_ammount})
+        for (double amount : {loaded.s_balance, loaded.c_balance, loaded.FD, loaded.loan_amount})
             if (!isfinite(amount) || amount < 0) return false;
         first = loaded.first;
         middle = loaded.middle;
@@ -228,7 +228,7 @@ public:
         s_balance = loaded.s_balance;
         c_balance = loaded.c_balance;
         FD = loaded.FD;
-        loan_ammount = loaded.loan_ammount;
+        loan_amount = loaded.loan_amount;
         return true;
     }
 
@@ -351,7 +351,7 @@ void bank ::putdata()
         cout << "\t\t\t\tCurrent Account Balance  :-  " << setw(18) << c_balance << endl;
         break;
     }
-    cout << "\t\t\t\tPayeble Loan Ammount     :-  " << setw(18) << loan_ammount << endl;
+    cout << "\t\t\t\tPayable Loan Amount     :-  " << setw(18) << loan_amount << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 }
 
@@ -365,7 +365,7 @@ void bank ::withdraw()
 
     double withdraw;
 
-    cout << "\t\t\t\t| Enter Ammount :- ";
+    cout << "\t\t\t\t| Enter Amount :- ";
     if (!read_amount(withdraw)) return;
 
     if (withdraw > 0)
@@ -384,7 +384,7 @@ void bank ::withdraw()
                 Sleep(500);
                 cout << "." << endl;
                 Sleep(500);
-                cout << "\t\t\t\t| Money Withdrawed Successfully...";
+                cout << "\t\t\t\t| Money Withdrawn Successfully...";
             }
             else
             {
@@ -405,7 +405,7 @@ void bank ::withdraw()
                 Sleep(500);
                 cout << "." << endl;
                 Sleep(500);
-                cout << "\t\t\t\t| Money Withdrawed Successfully...";
+                cout << "\t\t\t\t| Money Withdrawn Successfully...";
             }
             else
             {
@@ -432,7 +432,7 @@ void bank ::deposit()
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
     double deposit;
-    cout << "\t\t\t\t| Enter Ammount :- ";
+    cout << "\t\t\t\t| Enter Amount :- ";
     if (!read_amount(deposit)) return;
 
     if (deposit > 0)
@@ -475,23 +475,23 @@ void bank ::deposit()
     Sleep(1500);
 }
 
-void bank ::intrest(const int rate = 3)
+void bank ::interest(const int rate = 3)
 {
     cout << endl;
 
     cout << "\t\t\t\t-----------------------------------------------" << endl;
-    cout << "\t\t\t\t|                   Intrest                   |" << endl;
+    cout << "\t\t\t\t|                   Interest                   |" << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
     int m;
-    double intrest;
+    double interest;
 
     cout << "\t\t\t\t| Enter Months :- ";
     if (!read_number(m) || m <= 0 || m > 1200) return;
 
-    intrest = s_balance * (m / 12.0) * (rate / 100.0);
+    interest = s_balance * (m / 12.0) * (rate / 100.0);
 
-    cout << "\n\t\t\t\t| Your Intrest after " << m << " Months :- " << intrest;
+    cout << "\n\t\t\t\t| Your Interest after " << m << " Months :- " << interest;
     cout << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
     Sleep(2000);
@@ -522,19 +522,19 @@ void bank ::fix_deposit()
         if (acc_type == 'S')
         {
             int month, ch;
-            double ammount;
+            double amount;
 
-            cout << "\n\t\t\t\t1. Intrest on 12 Month to 24 Month :: 5% " << endl;
-            cout << "\t\t\t\t2. Intrest on 24 Month to 36 Month :: 6% " << endl;
-            cout << "\t\t\t\t3. Intrest on 36 Month to 48 Month :: 7% " << endl;
-            cout << "\n\t\t\t\tNote Senior Cityzen get extra 0.5% Intrest  " << endl;
+            cout << "\n\t\t\t\t1. Interest on 12 Month to 24 Month :: 5% " << endl;
+            cout << "\t\t\t\t2. Interest on 24 Month to 36 Month :: 6% " << endl;
+            cout << "\t\t\t\t3. Interest on 36 Month to 48 Month :: 7% " << endl;
+            cout << "\n\t\t\t\tNote Senior Citizen get extra 0.5% Interest  " << endl;
 
-            cout << "\n\t\t\t\tEnter Ammount          :-    ";
-            if (!read_amount(ammount)) return;
+            cout << "\n\t\t\t\tEnter Amount          :-    ";
+            if (!read_amount(amount)) return;
 
-            if (ammount > 0)
+            if (amount > 0)
             {
-                if (ammount <= s_balance)
+                if (amount <= s_balance)
                 {
 
                     cout << "\t\t\t\tEnter Month            :-    ";
@@ -551,8 +551,8 @@ void bank ::fix_deposit()
                     else
                         ch = 3;
 
-                    FD += ammount;
-                    s_balance -= ammount;
+                    FD += amount;
+                    s_balance -= amount;
 
                     switch (ch)
                     {
@@ -560,13 +560,13 @@ void bank ::fix_deposit()
 
                         if (age >= 60)
                         {
-                            FD += ammount * (month / 12.0) * (5.5 / 100.0);
-                            cout << "\n\t\t\t\tAmmount After " << month << " Month's :- " << FD;
+                            FD += amount * (month / 12.0) * (5.5 / 100.0);
+                            cout << "\n\t\t\t\tAmount After " << month << " Month's :- " << FD;
                         }
                         else
                         {
-                            FD += ammount * (month / 12.0) * (5 / 100.0);
-                            cout << "\n\t\t\t\tAmmount After " << month << " Month's :- " << FD;
+                            FD += amount * (month / 12.0) * (5 / 100.0);
+                            cout << "\n\t\t\t\tAmount After " << month << " Month's :- " << FD;
                         }
                         break;
 
@@ -574,13 +574,13 @@ void bank ::fix_deposit()
 
                         if (age >= 60)
                         {
-                            FD += ammount * (month / 12.0) * (6.5 / 100.0);
-                            cout << "\n\t\t\t\tAmmount After " << month << " Month's :- " << FD;
+                            FD += amount * (month / 12.0) * (6.5 / 100.0);
+                            cout << "\n\t\t\t\tAmount After " << month << " Month's :- " << FD;
                         }
                         else
                         {
-                            FD += ammount * (month / 12.0) * (6 / 100.0);
-                            cout << "\n\t\t\t\tAmmount After " << month << " Month's :- " << FD;
+                            FD += amount * (month / 12.0) * (6 / 100.0);
+                            cout << "\n\t\t\t\tAmount After " << month << " Month's :- " << FD;
                         }
                         break;
 
@@ -588,13 +588,13 @@ void bank ::fix_deposit()
 
                         if (age >= 60)
                         {
-                            FD += ammount * (month / 12.0) * (7.5 / 100.0);
-                            cout << "\n\t\t\t\tAmmount After " << month << " Month's :- " << FD;
+                            FD += amount * (month / 12.0) * (7.5 / 100.0);
+                            cout << "\n\t\t\t\tAmount After " << month << " Month's :- " << FD;
                         }
                         else
                         {
-                            FD += ammount * (month / 12.0) * (7 / 100.0);
-                            cout << "\n\t\t\t\tAmmount After " << month << " Month's :- " << FD;
+                            FD += amount * (month / 12.0) * (7 / 100.0);
+                            cout << "\n\t\t\t\tAmount After " << month << " Month's :- " << FD;
                         }
                         break;
 
@@ -632,7 +632,7 @@ void bank ::fix_deposit()
 
         cout << endl;
         cout << "\t\t\t\t| Account Balance     :- " << s_balance << endl;
-        cout << "\t\t\t\t| Fix Deposit Ammount :- " << FD;
+        cout << "\t\t\t\t| Fix Deposit Amount :- " << FD;
 
         break;
 
@@ -684,7 +684,7 @@ void bank ::loan()
         cout << endl
              << endl;
 
-        cout << "\t\t\t\t| Enter Ammount :- ";
+        cout << "\t\t\t\t| Enter Amount :- ";
         if (!read_amount(loan)) return;
         cout << "\t\t\t\t| Enter Month's :- ";
         if (!read_number(month) || month <= 0 || month > 600) return;
@@ -694,7 +694,7 @@ void bank ::loan()
             cout << "Invalid loan choice" << endl;
             return;
         }
-        loan_ammount += loan;
+        loan_amount += loan;
         if (acc_type == 'S') s_balance += loan;
         else if (acc_type == 'C') c_balance += loan;
         if (loan > 0)
@@ -702,15 +702,15 @@ void bank ::loan()
             switch (ch)
             {
             case '1':
-                loan_ammount += loan * (month / 12.0) * (12.0 / 100.0);
+                loan_amount += loan * (month / 12.0) * (12.0 / 100.0);
                 break;
 
             case '2':
-                loan_ammount += loan * (month / 12.0) * (8.0 / 100.0);
+                loan_amount += loan * (month / 12.0) * (8.0 / 100.0);
                 break;
 
             case '3':
-                loan_ammount += loan * (month / 12.0) * (6.0 / 100.0);
+                loan_amount += loan * (month / 12.0) * (6.0 / 100.0);
                 break;
 
             default:
@@ -723,7 +723,7 @@ void bank ::loan()
             cout << "\t\t\t\t| Enter Valid Amount...";
         }
 
-        cout << "\t\t\t\t| Loan Successfull";
+        cout << "\t\t\t\t| Loan Successful";
         Sleep(500);
         cout << " .";
         Sleep(500);
@@ -734,7 +734,7 @@ void bank ::loan()
         break;
 
     case '2':
-        if (loan_ammount <= 0)
+        if (loan_amount <= 0)
         {
             cout << "No loan to repay" << endl;
             return;
@@ -742,12 +742,12 @@ void bank ::loan()
         switch (acc_type)
         {
         case 'S':
-            if (loan_ammount <= s_balance)
+            if (loan_amount <= s_balance)
             {
-                s_balance -= loan_ammount;
-                loan_ammount -= loan_ammount;
+                s_balance -= loan_amount;
+                loan_amount -= loan_amount;
 
-                cout << "\t\t\t\t| Loan Payed Successfull";
+                cout << "\t\t\t\t| Loan Paid Successful";
                 Sleep(500);
                 cout << " .";
                 Sleep(500);
@@ -763,12 +763,12 @@ void bank ::loan()
             break;
 
         case 'C':
-            if (loan_ammount <= c_balance)
+            if (loan_amount <= c_balance)
             {
-                c_balance -= loan_ammount;
-                loan_ammount -= loan_ammount;
+                c_balance -= loan_amount;
+                loan_amount -= loan_amount;
 
-                cout << "\t\t\t\t| Loan Payed Successfull";
+                cout << "\t\t\t\t| Loan Paid Successful";
                 Sleep(500);
                 cout << " .";
                 Sleep(500);
@@ -802,13 +802,13 @@ void bank ::transfer()
     cout << "\t\t\t\t|                   Transfer                  |" << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
 
-    double ammount;
+    double amount;
     int account;
 
     cout << "\t\t\t\t| Enter Account :- ";
     if (!read_number(account) || account <= 0) return;
-    cout << "\t\t\t\t| Enter Ammount :- ";
-    if (!read_amount(ammount)) return;
+    cout << "\t\t\t\t| Enter Amount :- ";
+    if (!read_amount(amount)) return;
 
     if (account == acc)
     {
@@ -826,25 +826,25 @@ void bank ::transfer()
     {
     case 'S':
 
-        if (ammount <= s_balance)
+        if (amount <= s_balance)
         {
 
 
             switch (temp.acc_type)
             {
             case 'S':
-                temp.s_balance += ammount;
+                temp.s_balance += amount;
                 break;
 
             case 'C':
-                temp.c_balance += ammount;
+                temp.c_balance += amount;
                 break;
             }
 
             if (!temp.file_creation(account)) return;
-            s_balance -= ammount;
+            s_balance -= amount;
 
-            cout << "\t\t\t\t| Transfering";
+            cout << "\t\t\t\t| Transferring";
             Sleep(500);
             cout << ".";
             Sleep(500);
@@ -852,7 +852,7 @@ void bank ::transfer()
             Sleep(500);
             cout << "." << endl;
             Sleep(500);
-            cout << "\t\t\t\t| Money Transfered Successfully...";
+            cout << "\t\t\t\t| Money Transferred Successfully...";
         }
         else
         {
@@ -869,25 +869,25 @@ void bank ::transfer()
 
     case 'C':
 
-        if (ammount <= c_balance)
+        if (amount <= c_balance)
         {
 
 
             switch (temp.acc_type)
             {
             case 'S':
-                temp.s_balance += ammount;
+                temp.s_balance += amount;
                 break;
 
             case 'C':
-                temp.c_balance += ammount;
+                temp.c_balance += amount;
                 break;
             }
 
             if (!temp.file_creation(account)) return;
-            c_balance -= ammount;
+            c_balance -= amount;
 
-            cout << "\t\t\t\t| Transfering";
+            cout << "\t\t\t\t| Transferring";
             Sleep(500);
             cout << ".";
             Sleep(500);
@@ -895,7 +895,7 @@ void bank ::transfer()
             Sleep(500);
             cout << "." << endl;
             Sleep(500);
-            cout << "\t\t\t\t| Money Transfered Successfully...";
+            cout << "\t\t\t\t| Money Transferred Successfully...";
         }
         else
         {
@@ -1021,7 +1021,7 @@ char bank ::options(int &a)
         cout << "\t\t\t\t       -: Press 5 for Transfer Money  :- " << endl;
         cout << "\t\t\t\t       -: Press 6 for Fix_Deposit...  :- " << endl;
         cout << "\t\t\t\t       -: Press 7 for About Loan...   :- " << endl;
-        cout << "\t\t\t\t       -: Press 8 to View an Intrest  :- " << endl;
+        cout << "\t\t\t\t       -: Press 8 to View an Interest  :- " << endl;
         cout << "\t\t\t\t       -: Press 9 to Log Out          :- " << endl;
         cout << endl
              << "\t\t\t\t\t      Enter Your Choice :- ";
@@ -1084,7 +1084,7 @@ char bank ::options(int &a)
             break;
 
         case '8':
-            intrest(5);
+            interest(5);
             file_creation();
             return ('Y');
             break;
