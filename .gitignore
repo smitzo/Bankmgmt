@@ -1,1 +1,7 @@
 openspec/
+build/
+Accounts.txt
+Account_*.txt
+Passbook_*.txt
+bankmgmt
+*.exe
