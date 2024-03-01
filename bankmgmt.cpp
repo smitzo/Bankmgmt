@@ -69,6 +69,9 @@ bool read_amount(double &value)
 
 class bank
 {
+#ifdef BANKMGMT_TEST
+    friend struct bank_tests;
+#endif
 private:
     string first, middle, last, usr_name;
     string acc_number;
