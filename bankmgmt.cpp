@@ -1,8 +1,8 @@
-// Author     :- Tirth jasoliya , Smit joshi
-// Program    :-  Bank
-// Problem    :-  Transfer Money from Account to Account , One Object to Another Object
+// Author     :-  Tirth Jasoliya, Smit Joshi
+// Program    :-  Bank Management
+// Problem    :-  Transfer Money from Account to Account , One Object to Another Object (Resolved)
 // Start Date :-  14-May-2022
-// End Date   :-
+// End Date   :-  -
 
 #include <iostream>
 #include <stdlib.h>
@@ -15,8 +15,6 @@
 #include <fstream>
 
 using namespace std;
-
-
 
 class bank
 {
@@ -32,6 +30,9 @@ private:
     char acc_type;
     float s_balance = 0, c_balance = 0, loan_ammount = 0, FD = 0;
     short age, acc;
+
+    static short count;
+    static short account;
 
     void acc_num_generator()
     {
@@ -156,8 +157,6 @@ private:
         }
     }
 
-    static short account;
-
     char options(int &);
 
     void putdata();
@@ -168,6 +167,34 @@ private:
     void loan();
     void safe();
     void transfer();
+
+    void passbook_c(int account, float amount, char m)
+    {
+        data.open("Passbook_" + to_string(acc) + ".txt", ios::app);
+
+        switch (m)
+        {
+        case 't':
+            data << "Transferd to account :- " << account << ", Amount :- " << amount << endl;
+            break;
+        case 'w':
+            data << "Withdrawed amount    :- " << amount << endl;
+            break;
+        case 'd':
+            data << "Deposited amount     :- " << amount << endl;
+            break;
+        default:
+            break;
+        }
+
+        data.close();
+    }
+    void passbook_o(float amount)
+    {
+        DATA.open("Passbook_" + to_string(acc) + ".txt");
+
+        DATA.close();
+    }
 
 public:
     void getdata();
@@ -186,32 +213,6 @@ public:
     void file_creation()
     {
         data.open("Account_" + to_string(acc) + ".txt");
-
-        // data << "First Name      :- " << first << endl;
-        // data << "Middle Name     :- " << middle << endl;
-        // data << "Last Name       :- " << last << endl;
-        // data << "Age             :- " << age << endl;
-        // data << "Password        :- " << OPASS << endl;
-        // data << "Pin             :- " << OPIN << endl;
-        // switch (acc_type)
-        // {
-        // case 'S':
-        //     data << "Account Type    :- " << acc_type << "aving" << endl;
-        //     data << "Account Number  :- " << acc_number << endl;
-        //     data << "Account Balance :- " << s_balance << endl;
-        //     if (loan_ammount > 0)
-        //     {
-        //         data << "Loan Ammount    :-" << loan_ammount << endl;
-        //     }
-        //     break;
-        // case 'C':
-        //     data << "Account Type    :- " << acc_type << "urrent" << endl;
-        //     data << "Account Number  :- " << acc_number << endl;
-        //     data << "Account Balance :- " << c_balance << endl;
-        //     if (loan_ammount > 0)
-        //     {
-        //         data << "Loan Ammount    :-" << loan_ammount << endl;
-        //     }
 
         data << first << endl;
         data << middle << endl;
@@ -264,7 +265,6 @@ public:
 
             break;
         }
-
         data.close();
     }
     void file_creation(int acount)
@@ -393,13 +393,94 @@ public:
         DATA.close();
     }
 
-    void passbook_c(float amount)
+    void tran_count()
     {
-        data.open("Passbook_" + to_string(acc) + ".txt");
+        short temp = 0;
+        string line;
+        ifstream mFile("Transfers.txt");
+        if (mFile.is_open())
+        {
+            while (mFile.peek() != EOF)
+            {
+                getline(mFile, line);
+                temp++;
+            }
+            mFile.close();
+        }
+        ofstream create_file("Transfer.txt");
+        create_file << temp;
+        create_file.close();
     }
-    void passbook_o(float amount)
+    void transaction_history(short to, int amount)
     {
-        DATA.open("Passbook_" + to_string(acc) + ".txt");
+        tran_count();
+
+        ifstream open_file("Transfer.txt");
+
+        if (open_file.fail())
+        {
+            ofstream create_file("Transfer.txt");
+            count = 0;
+            create_file << count;
+            create_file.close();
+        }
+        else
+        {
+            open_file >> count;
+        }
+
+        if (/*count > 4*/ false)
+        {
+            // Remove 1st Entry
+            ifstream TEMP("Transfers1.txt");
+            ofstream temp("temp.txt");
+
+            char c;
+            int line_no = 1;
+            while (TEMP.get(c))
+            {
+                if (c == '\n')
+                    line_no++;
+
+                if (line_no != 1)
+                    temp << c;
+            }
+
+            temp.close();
+            TEMP.close();
+            remove("Transfers1.txt");
+            rename("temp.txt", "Transfers1.txt");
+
+            // Remove \n
+            string line;
+            bool x = true;
+
+            ifstream ini_file("Transfers1.txt"); // This is the original file
+            ofstream out_file("Hmmmmmmmm.txt");
+
+            while (getline(ini_file, line))
+            {
+                if (x == true)
+                {
+                    x = false;
+                    continue;
+                }
+                else
+                {
+                    out_file << line << "\n";
+                }
+            }
+            ini_file.close();
+            out_file.close();
+            remove("Transfers1.txt");
+            rename("Hmmmmmmmm.txt", "Transfers1.txt");
+        }
+
+        data.open("Transfers.txt", ios::app);
+        data << "Transfered From :- " << acc << " To :- " << to << ", Amount :- " << amount << endl;
+        data.close();
+
+        tran_count();
     }
 };
 
@@ -583,6 +664,8 @@ void bank ::withdraw()
             }
             break;
         }
+
+        passbook_c(-1, withdraw, 'w');
     }
     else
     {
@@ -634,6 +717,8 @@ void bank ::deposit()
             cout << "\t\t\t\t| Money Deposited Successfully...";
             break;
         }
+
+        passbook_c(-1, deposit, 'd');
     }
     else
     {
@@ -994,6 +1079,8 @@ void bank ::transfer()
 
             temp.file_creation(account);
 
+            transaction_history(account, ammount);
+
             cout << "\t\t\t\t| Transfering";
             Sleep(500);
             cout << ".";
@@ -1003,6 +1090,8 @@ void bank ::transfer()
             cout << "." << endl;
             Sleep(500);
             cout << "\t\t\t\t| Money Transfered Successfully...";
+
+            passbook_c(account, ammount, 't');
         }
         else
         {
@@ -1047,6 +1136,8 @@ void bank ::transfer()
             cout << "." << endl;
             Sleep(500);
             cout << "\t\t\t\t| Money Transfered Successfully...";
+
+            passbook_c(account, ammount, 't');
         }
         else
         {
@@ -1064,6 +1155,9 @@ void bank ::transfer()
     cout << endl;
     cout << "\t\t\t\t-----------------------------------------------" << endl;
     Sleep(1500);
+}
+void bank ::safe()
+{
 }
 
 void bank ::enter()
@@ -1353,6 +1447,7 @@ char bank ::options(int &a)
 }
 
 short bank ::account;
+short bank ::count;
 
 int main()
 {
